@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Roads to Freedom — Comparative Museum Exhibit</title>
+    <style>
+        /* CSS Reset & Base Museum Styling */
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: #f4f1ea; /* Parchment-like background */
+            color: #333333;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth; /* Smooth scrolling for navigation */
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: normal;
+            color: #2c2c2c;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            border-bottom: 2px solid #8b0000; /* Deep red accent */
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* Sticky Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #1a1a1a;
+            color: #f4f1ea;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px 0;
+            margin: 0;
+        }
+
+        nav ul li { margin: 0 15px; }
+
+        nav ul li a {
+            color: #d4af37; /* Muted gold */
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover { color: #fff; }
+
+        /* Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            min-height: 50vh;
+        }
+
+        /* Game Specific Styling */
+        #game-section {
+            background-color: #2a2a2a; /* Darken background for game */
+            color: #f4f1ea;
+            padding: 60px 20px;
+            border-radius: 8px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            margin: 40px 0;
+        }
+
+        #game-section h2 { color: #d4af37; border-color: #555; }
+        #game-section p { color: #ccc; text-align: center; }
+
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 0 auto;
+            background-color: #000;
+            border: 4px solid #444;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Game Overlays */
+        .game-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .game-overlay h3 {
+            color: #d4af37;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .game-btn {
+            background-color: #8b0000;
+            color: white;
+            border: 2px solid #d4af37;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-family: Georgia, serif;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .game-btn:hover { background-color: #a00000; transform: scale(1.05); }
+
+        #hud {
+            position: absolute;
+            top: 10px; left: 10px; right: 10px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 5;
+            font-family: monospace;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px #000;
+            color: white;
+        }
+
+        .bar-container {
+            width: 150px; height: 15px;
+            background: #333; border: 2px solid #fff;
+            margin-top: 5px;
+        }
+        #morale-bar { width: 100%; height: 100%; background: #28a745; transition: width 0.2s; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #1a1a1a;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#leaders">The Leaders</a></li>
+            <li><a href="#crossing">The Crossing</a></li>
+            <li><a href="#journey">The Long Journey</a></li>
+            <li><a href="#comparison">Comparisons</a></li>
+            <li><a href="#game-section">The Game</a></li>
+            <li><a href="#sources">Sources</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header id="intro">
+            <h1>Two Roads to Freedom</h1>
+            <p style="text-align: center; font-style: italic; font-size: 1.3rem; margin-bottom: 40px; color: #555;">
+                "Two people walked out of bondage - one crossed a sea, the other crossed a river in the storm."
+            </p>
+            <p>
+                History is often a tapestry of repeating patterns. Among the most profound echoes are those found in the struggles for liberty. 
+                This exhibit explores the thematic and historical parallels between the American Revolution, particularly as depicted in David McCullough's masterwork <em>1776</em>, 
+                and the biblical Exodus of the Israelites from Egypt. Separated by millennia, geography, and theology, both narratives share the fundamental architecture of human liberation: 
+                a seemingly impossible escape from a global superpower, enduring profound hardship, and forging a new identity through trial.
+            </p>
+        </header>
+
+        <section id="leaders">
+            <h2>The Leaders: Washington and Moses</h2>
+            <p>
+                At the helm of both movements were men forced to bear the unimaginable weight of their people's survival. George Washington, facing the military might of the British Empire, and Moses, standing before the Pharaoh of Egypt, shared a reluctance mixed with a deep sense of duty.
+            </p>
+            <p>
+                In <em>1776</em>, McCullough portrays Washington not as a flawless demigod, but as a man constantly wrestling with inadequate supplies, deserting troops, and crippling doubt. Similarly, biblical texts reveal Moses as a reluctant prophet who questioned his own ability to lead. Both men were defined by their steadfastness in the face of catastrophic odds, acting as the solitary anchors for unorganized, demoralized multitudes.
+            </p>
+        </section>
+
+        <section id="crossing">
+            <h2>The Crossing: Waters of Deliverance</h2>
+            <p>
+                The climax of escape in both narratives hinges on a miraculous crossing of water in the dead of night. For the Israelites, it was the parting of the Red Sea—a divine intervention that annihilated the pursuing Egyptian chariots and finalized their physical separation from bondage.
+            </p>
+            <p>
+                For the Continental Army, the water was the icy Delaware River. On Christmas night, 1776, Washington executed a desperate, near-impossible amphibious crossing during a severe nor'easter. While not a parting of waters, the crossing was seen by many as providential. The subsequent victory at Trenton was the turning point that saved the Revolution from utter collapse, much as the Red Sea crossing solidified the Israelites' freedom.
+            </p>
+        </section>
+
+        <section id="journey">
+            <h2>The Long Journey: Hardship and Mutiny</h2>
+            <p>
+                Freedom was not achieved the moment bondage was left behind; it was forged in the wilderness. The Israelites wandered the desert for forty years, facing starvation, thirst, and internal rebellion (the golden calf, the murmuring against Moses). 
+            </p>
+            <p>
+                Washington’s army faced their own wilderness. The punishing winters, disease, lack of pay, and near-starvation constantly threatened to dissolve the army. Mutinies and betrayals tested Washington’s leadership just as Korah’s rebellion tested Moses. The journey required a painful transformation from a disorganized mob into a disciplined, unified nation capable of self-governance.
+            </p>
+        </section>
+
+        <section id="comparison">
+            <h2>Where the Comparison Breaks</h2>
+            <p>
+                While the parallels are striking, the nature of the "bondage" and the ultimate goals differed significantly. The Israelites were enslaved, stripped of their humanity, and their Exodus was fundamentally a religious liberation orchestrated by God. Their destination was a promised physical land.
+            </p>
+            <p>
+                The American colonists, conversely, were fighting against political disenfranchisement and excessive taxation by an empire they had long been a proud part of. Their "Promised Land" was ideological: a republic built on Enlightenment principles. Furthermore, Washington's war was won through political alliances (like the French) and battlefield strategy, whereas Moses's Exodus is depicted as purely supernatural.
+            </p>
+        </section>
+    </div>
+
+    <!-- FULLY INTEGRATED 2D CANVAS GAME -->
+    <section id="game-section">
+        <div class="container" style="max-width: 900px; padding: 0;">
+            <h2>Interactive Trial: The Long March</h2>
+            <p>Experience the grueling journey. Survive 5 levels of hardship. Controls: [Left/Right Arrows] to Move, [Up Arrow] to Jump, [X] to shoot. Find chests for survival gear. Do not let your Morale fail.</p>
+            
+            <div id="game-container">
+                <div id="hud">
+                    <div>
+                        Level: <span id="hud-level">1</span><br>
+                        Ammo: <span id="hud-ammo">0</span><br>
+                        Gadgets: <span id="hud-gadgets" style="color:#00ffff;">None</span>
+                    </div>
+                    <div style="text-align: right;">
+                        Morale
+                        <div class="bar-container">
+                            <div id="morale-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Start Screen -->
+                <div id="start-screen" class="game-overlay">
+                    <h3>The Long March</h3>
+                    <p style="color:#fff; text-align:center; max-width:400px; margin-bottom: 20px;">
+                        Lead your people to freedom. Defeat forces in the Winter and the Desert.<br><br>
+                        <strong>Controls:</strong> [Arrows] to Move/Jump, [X] to Shoot.
+                    </p>
+                    <button class="game-btn" onclick="initGame()">Begin Journey</button>
+                </div>
+
+                <!-- End/Death Screen -->
+                <div id="end-screen" class="game-overlay" style="display: none;">
+                    <h3 id="end-title">Morale Broken</h3>
+                    <p id="end-message" style="color:#fff; text-align:center; max-width:400px; margin-bottom: 20px;">
+                        The army has disbanded. History will forget you.
+                    </p>
+                    <button id="restart-btn" class="game-btn" onclick="restartLevel()">Try Again</button>
+                </div>
+
+                <canvas id="gameCanvas" width="800" height="400"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="sources">
+            <h2>Sources & Further Reading</h2>
+            <ul>
+                <li>McCullough, David. <em>1776</em>. Simon & Schuster, 2005.</li>
+                <li>The Book of Exodus, <em>The Holy Bible</em>.</li>
+                <li>Fischer, David Hackett. <em>Washington's Crossing</em>. Oxford University Press, 2004.</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>Created for "Two Roads to Freedom" Educational Project.</p>
+    </footer>
+
+    <!-- GAME ENGINE LOGIC -->
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Game State Variables
+        let isPlaying = false;
+        let currentLevel = 1;
+        let animationId;
+        let cameraX = 0;
+        let theme = 'winter'; // 'winter' or 'egypt'
+
+        // Keyboard Input
+        const keys = { left: false, right: false, up: false, down: false, x: false };
+
+        window.addEventListener('keydown', (e) => {
+            if (['ArrowUp','ArrowLeft','ArrowRight','ArrowDown','x','X'].includes(e.key)) {
+                if(isPlaying) e.preventDefault(); // Stop page scrolling when playing
+            }
+            if (e.key === 'ArrowUp') {
+                if (!keys.up && isPlaying) attemptJump();
+                keys.up = true;
+            }
+            if (e.key === 'ArrowDown') keys.down = true;
+            if (e.key === 'ArrowLeft') keys.left = true;
+            if (e.key === 'ArrowRight') keys.right = true;
+            if (e.key === 'x' || e.key === 'X') {
+                if(!keys.x && isPlaying) shoot(); // Fire once per press
+                keys.x = true;
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowUp') keys.up = false;
+            if (e.key === 'ArrowDown') keys.down = false;
+            if (e.key === 'ArrowLeft') keys.left = false;
+            if (e.key === 'ArrowRight') keys.right = false;
+            if (e.key === 'x' || e.key === 'X') keys.x = false;
+        });
+
+        // Entities
+        let player = {
+            x: 50, y: 200, w: 24, h: 36,
+            vx: 0, vy: 0,
+            speed: 4.5, jumpForce: -11, gravity: 0.5,
+            isGrounded: false,
+            morale: 40, maxMorale: 40, ammo: 0,
+            facingRight: true,
+            lastShotTime: 0,
+            invulnerable: false,
+            invulnTimer: 0,
+            hasWallClaws: false,
+            hasSpringBoots: false,
+            canDoubleJump: false,
+            isWallSliding: false,
+            wallSlideDir: 0,
+            isClimbing: false
+        };
+
+        let platforms = [];
+        let enemies = [];
+        let projectiles = [];
+        let enemyProjectiles = [];
+        let chests = [];
+        let goal = null;
+        let particles = [];
+        let skyParticles = [];
+        let stars = [];
+        let bgElements = []; // Stores pre-calculated background elements for seamless parallax
+
+        // Constants
+        const CANVAS_W = 800;
+        const CANVAS_H = 400;
+
+        // Custom Web Audio API Synthesizer
+        const MusicEngine = {
+            ctx: null,
+            currentTrack: null,
+            nextNoteTime: 0,
+            currentNote: 0,
+            timerID: null,
+            tracks: {
+                winter: { // 1776 March Melody
+                    tempo: 100,
+                    notes: [ [60, 0.5], [60, 0.5], [62, 0.5], [64, 0.5], [60, 0.5], [64, 0.5], [62, 1],
+                             [60, 0.5], [60, 0.5], [62, 0.5], [64, 0.5], [60, 0.5], [59, 1] ]
+                },
+                egypt: { // Egyptian Desert (Harmonic Minor Scale)
+                    tempo: 90,
+                    notes: [ [60, 0.5], [61, 0.5], [64, 1], [60, 0.5], [61, 0.5], [64, 1],
+                             [65, 0.5], [64, 0.5], [61, 0.5], [60, 0.5], [61, 2] ]
+                },
+                boss: { // Frantic Level 5 Boss Theme
+                    tempo: 160,
+                    notes: [ [48, 0.25], [51, 0.25], [54, 0.25], [57, 0.25], 
+                             [49, 0.25], [52, 0.25], [55, 0.25], [58, 0.25] ]
+                }
+            },
+            init: function() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+            },
+            playNote: function(note, duration) {
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.type = 'square'; // 8-bit sound
+                osc.frequency.value = 440 * Math.pow(2, (note - 69) / 12);
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                
+                osc.start(this.ctx.currentTime);
+                // Envelope to avoid clicking and sound like a chiptune pluck
+                gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration - 0.05);
+                osc.stop(this.ctx.currentTime + duration);
+            },
+            scheduler: function() {
+                if (!this.currentTrack) return;
+                
+                // Schedule notes ahead of time
+                while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
+                    const track = this.tracks[this.currentTrack];
+                    const noteData = track.notes[this.currentNote];
+                    
+                    const secondsPerBeat = 60.0 / track.tempo;
+                    const duration = noteData[1] * secondsPerBeat;
+                    
+                    this.playNote(noteData[0], duration);
+                    this.nextNoteTime += duration;
+                    
+                    this.currentNote++;
+                    if (this.currentNote >= track.notes.length) this.currentNote = 0;
+                }
+                this.timerID = requestAnimationFrame(this.scheduler.bind(this));
+            },
+            play: function(trackName) {
+                this.init();
+                this.stop();
+                this.currentTrack = trackName;
+                this.currentNote = 0;
+                this.nextNoteTime = this.ctx.currentTime + 0.1;
+                this.scheduler();
+            },
+            stop: function() {
+                this.currentTrack = null;
+                if (this.timerID) cancelAnimationFrame(this.timerID);
+            }
+        };
+
+        function attemptJump() {
+            if (player.isGrounded || player.isClimbing) {
+                player.vy = player.jumpForce;
+                player.isGrounded = false;
+                player.isClimbing = false;
+                player.canDoubleJump = true;
+            } else if (player.isWallSliding && player.hasWallClaws) {
+                player.vy = player.jumpForce * 0.9;
+                player.vx = player.wallSlideDir * 8; // Jump away from wall
+                player.isWallSliding = false;
+                player.canDoubleJump = true;
+            } else if (player.hasSpringBoots && player.canDoubleJump) {
+                player.vy = player.jumpForce * 0.9;
+                player.canDoubleJump = false; // Consume double jump
+                // Add jump particles here if desired
+            }
+        }
+
+        function initGame() {
+            document.getElementById('start-screen').style.display = 'none';
+            MusicEngine.init(); // Initialize audio context on valid user interaction
+            player.maxMorale = 40; // Hard difficulty
+            player.morale = player.maxMorale;
+            
+            // STRICTLY ENFORCE NO GADGETS ON START
+            player.hasWallClaws = false;
+            player.hasSpringBoots = false;
+            
+            startGame(1);
+        }
+
+        function startGame(level) {
+            currentLevel = level;
+            player.x = 50;
+            player.y = 100;
+            player.vx = 0;
+            player.vy = 0;
+            if (level === 1) player.ammo = 0; // Reset ammo on new game run
+            
+            projectiles = [];
+            enemyProjectiles = [];
+            particles = [];
+            
+            loadLevel(currentLevel);
+            updateHUD();
+            
+            if (!isPlaying) {
+                isPlaying = true;
+                lastTime = performance.now();
+                gameLoop(lastTime);
+            }
+        }
+
+        function restartLevel() {
+            document.getElementById('end-screen').style.display = 'none';
+            player.morale = player.maxMorale;
+            startGame(currentLevel);
+        }
+
+        function endGame(won) {
+            isPlaying = false;
+            MusicEngine.stop(); // Stop the music on death or victory
+            const endScreen = document.getElementById('end-screen');
+            endScreen.style.display = 'flex';
+            
+            const title = document.getElementById('end-title');
+            const msg = document.getElementById('end-message');
+            const btn = document.getElementById('restart-btn');
+            
+            if(won) {
+                if (currentLevel >= 5) {
+                    title.innerText = "Ultimate Victory!";
+                    title.style.color = "#D4AF37";
+                    msg.innerText = "You have defeated the Pharaoh and secured Freedom for your people.";
+                    btn.innerText = "Play Again";
+                    btn.onclick = () => { initGame(); };
+                } else {
+                    title.innerText = "Trial Survived!";
+                    title.style.color = "#28a745";
+                    msg.innerText = "The journey continues. Prepare for the next stage.";
+                    btn.innerText = "Next Level";
+                    btn.onclick = () => { 
+                        document.getElementById('end-screen').style.display = 'none';
+                        startGame(currentLevel + 1); 
+                    };
+                }
+            } else {
+                title.innerText = "Morale Broken";
+                title.style.color = "#8b0000";
+                msg.innerText = "Your forces have scattered. The revolution fails here.";
+                btn.innerText = "Try Again";
+                btn.onclick = () => restartLevel();
+            }
+        }
+
+        // Level Generation
+        function loadLevel(lvl) {
+            platforms = [];
+            enemies = [];
+            chests = [];
+            goal = null;
+            
+            theme = (lvl === 1 || lvl === 3) ? 'winter' : 'egypt';
+            
+            // Initialize Detailed Sky Elements
+            skyParticles = [];
+            stars = [];
+            bgElements = [];
+            for (let i = 0; i < 100; i++) {
+                skyParticles.push({
+                    x: Math.random() * CANVAS_W * 3, // Wide area for parallax
+                    y: Math.random() * CANVAS_H,
+                    vx: theme === 'winter' ? (Math.random() * 1 - 0.5) : -(Math.random() * 3 + 1), // Snow drifts down, dust blows left
+                    vy: theme === 'winter' ? (Math.random() * 2 + 1) : (Math.random() * 0.2 - 0.1),
+                    r: theme === 'winter' ? Math.random() * 2 + 1 : Math.random() * 1.5 + 0.5,
+                    o: Math.random() * 0.5 + 0.2
+                });
+                if (theme === 'winter') {
+                    stars.push({ x: Math.random() * CANVAS_W * 3, y: Math.random() * CANVAS_H * 0.6, r: Math.random() * 1.5, twinkle: Math.random() * Math.PI });
+                }
+            }
+
+            if (lvl >= 5) {
+                theme = 'egypt'; // Pharaoh boss is always in Egypt
+                MusicEngine.play('boss'); // Frantic boss music
+                let cx = 0;
+                
+                // Safe starting platform
+                platforms.push({ x: cx, y: 300, w: 200, h: 200, type: 'ground' });
+                cx += 300;
+                
+                // Boss Arena
+                platforms.push({ x: cx, y: 300, w: 1200, h: 200, type: 'ground' });
+                
+                // Boss
+                enemies.push({
+                    x: cx + 800, y: 300 - 90, w: 70, h: 90,
+                    vx: 3, // Faster base speed
+                    color: '#D4AF37', type: 'boss', hp: 30, maxHp: 30, // More HP
+                    patrolStart: cx + 100, patrolEnd: cx + 1100,
+                    lastShot: 0, lastTeleport: 0
+                });
+                
+                // Ammo caches in arena
+                chests.push({ x: cx + 100, y: 270, w: 30, h: 30, opened: false });
+                chests.push({ x: cx + 600, y: 270, w: 30, h: 30, opened: false });
+                chests.push({ x: cx + 1100, y: 270, w: 30, h: 30, opened: false });
+
+                // Walls
+                platforms.push({ x: cx + 1200, y: -100, w: 20, h: 900, type: 'wall' });
+                platforms.push({ x: cx - 20, y: -100, w: 20, h: 900, type: 'wall' });
+            } else {
+                MusicEngine.play(theme); // Level theme music
+                // Hard Parkour Generator - Levels are now 2.5x longer
+                const segments = Math.floor((15 + (lvl * 5)) * 2.5); 
+                let cx = 0;
+
+                // Start platform
+                platforms.push({ x: cx, y: 300, w: 200, h: 200, type: 'ground' });
+                cx += 200;
+                let lastY = 300;
+
+                for(let i = 0; i < segments; i++) {
+                    let obstacleType = Math.random();
+                    let difficultyMod = lvl * 0.1;
+                    
+                    if (obstacleType < 0.25) {
+                        // NORMAL JUMP OR GAP
+                        let gap = 60 + (lvl * 20) + Math.random() * 30; 
+                        if (gap > 170) gap = 170; 
+                        cx += gap;
+                        
+                        let pw = Math.max(40, 120 - (lvl * 10)); 
+                        let ph = lastY + (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 40);
+                        if (ph > 350) ph = 350; if (ph < 100) ph = 100;
+                        lastY = ph;
+                        
+                        platforms.push({ x: cx, y: ph, w: pw, h: 400, type: 'platform' });
+                        spawnEnemiesAndChests(lvl, cx, ph, pw, i);
+                        cx += pw;
+                    } 
+                    else if (obstacleType < 0.45) {
+                        // VERTICAL CHIMNEY (Requires wall jumping if gadget acquired, or precise hopping)
+                        cx += 60;
+                        let bottomY = 300;
+                        platforms.push({ x: cx, y: bottomY, w: 30, h: 400, type: 'wall' }); // Left wall
+                        platforms.push({ x: cx + 110, y: bottomY - 100, w: 30, h: 400, type: 'wall' }); // Right wall
+                        platforms.push({ x: cx + 30, y: bottomY + 50, w: 80, h: 20, type: 'spike' }); // Spikes at bottom
+                        
+                        // Small safe landing after chimney
+                        cx += 180;
+                        lastY = bottomY - 150;
+                        platforms.push({ x: cx, y: lastY, w: 60, h: 400, type: 'platform' });
+                        cx += 60;
+                    }
+                    else if (obstacleType < 0.65) {
+                        // ROPE / VINE CLIMB
+                        let gap = 100;
+                        cx += gap;
+                        platforms.push({ x: cx, y: 50, w: 10, h: 300, type: 'rope' }); // Hangs down
+                        
+                        cx += gap;
+                        lastY = 150 + Math.random() * 100;
+                        platforms.push({ x: cx, y: lastY, w: 80, h: 400, type: 'platform' });
+                        cx += 80;
+                    }
+                    else if (obstacleType < 0.8) {
+                        // MOVING PLATFORM
+                        let gap = 140 + (lvl * 10);
+                        cx += gap / 2;
+                        platforms.push({ x: cx - 40, y: lastY, w: 80, h: 20, type: 'moving', vx: 2 + (lvl*0.5), startX: cx - 60, endX: cx + 60 });
+                        
+                        cx += gap / 2;
+                        lastY = lastY + (Math.random() > 0.5 ? 20 : -20);
+                        platforms.push({ x: cx, y: lastY, w: 60, h: 400, type: 'platform' });
+                        spawnEnemiesAndChests(lvl, cx, lastY, 60, i);
+                        cx += 60;
+                    }
+                    else if (obstacleType < 0.9) {
+                        // CRUMBLING PLATFORMS
+                        cx += 90;
+                        platforms.push({ x: cx, y: lastY, w: 50, h: 20, type: 'crumbling', crumbleState: 0 });
+                        cx += 90;
+                        platforms.push({ x: cx, y: lastY, w: 60, h: 400, type: 'platform' });
+                        cx += 60;
+                    } else {
+                        // BOUNCE PAD
+                        cx += 80;
+                        platforms.push({ x: cx, y: lastY, w: 40, h: 20, type: 'pad' });
+                        cx += 120; // Big jump forward and up
+                        lastY -= 120;
+                        if(lastY < 100) lastY = 100;
+                        platforms.push({ x: cx, y: lastY, w: 60, h: 400, type: 'platform' });
+                        cx += 60;
+                    }
+                }
+
+                // Goal Flag
+                cx += 150;
+                platforms.push({ x: cx, y: 300, w: 300, h: 200, type: 'ground' });
+                goal = { x: cx + 150, y: 200, w: 40, h: 100 };
+                
+                // Back wall
+                platforms.push({ x: -20, y: -200, w: 20, h: 1000, type: 'wall' });
+            }
+            
+            // Pre-calculate parallax background strictly up to the final level width to avoid glitching
+            let levelWidth = (goal ? goal.x : 2000) + 1500;
+            if (theme === 'winter') {
+                for (let i = 0; i < levelWidth / 250 + 5; i++) {
+                    bgElements.push({
+                        x: (i * 250) - 200,
+                        h1: 120 + Math.random() * 50,
+                        h2: 150 + Math.random() * 60
+                    });
+                }
+            } else {
+                for (let i = 0; i < levelWidth / 400 + 5; i++) {
+                    bgElements.push({
+                        x: (i * 400) - 100
+                    });
+                }
+            }
+        }
+        
+        function spawnEnemiesAndChests(lvl, cx, ph, pw, i) {
+            let enemyChance = 0.2 + (lvl * 0.15);
+            if (i > 1 && Math.random() < enemyChance) {
+                let diffRoll = Math.random();
+                // Levels 3-4 heavily favor hard enemies
+                let hardThreshold = lvl >= 3 ? 0.3 : 0.7; 
+
+                if (theme === 'winter') {
+                    if (diffRoll < hardThreshold) {
+                        // Redcoat (Shoots straight)
+                        enemies.push({
+                            x: cx + (pw/2) - 12, y: ph - 34, w: 24, h: 34,
+                            vx: 1.0 + (lvl * 0.2), color: '#B22222', type: 'redcoat',
+                            patrolStart: cx, patrolEnd: cx + pw - 24, lastShot: 0
+                        });
+                    } else if (diffRoll < hardThreshold + 0.3) {
+                        // Hessian (Charger)
+                        enemies.push({
+                            x: cx + (pw/2) - 12, y: ph - 34, w: 24, h: 34,
+                            vx: 1.5 + (lvl * 0.3), color: '#004d00', type: 'hessian',
+                            patrolStart: cx, patrolEnd: cx + pw - 24, isCharging: false
+                        });
+                    } else {
+                        // Cannoneer
+                        enemies.push({
+                            x: cx + (pw/2) - 12, y: ph - 34, w: 30, h: 34,
+                            vx: 0, color: '#333', type: 'cannoneer',
+                            patrolStart: cx, patrolEnd: cx, lastShot: 0
+                        });
+                    }
+                } else {
+                    if (diffRoll < hardThreshold) {
+                        // Spearman (Patrol)
+                        enemies.push({
+                            x: cx + (pw/2) - 12, y: ph - 34, w: 24, h: 34,
+                            vx: 2.0 + (lvl * 0.4), color: '#D4AF37', type: 'spearman',
+                            patrolStart: cx, patrolEnd: cx + pw - 24
+                        });
+                    } else if (diffRoll < hardThreshold + 0.3) {
+                        // Archer
+                        enemies.push({
+                            x: cx + (pw/2) - 12, y: ph - 34, w: 24, h: 34,
+                            vx: 1.0 + (lvl * 0.2), color: '#800080', type: 'archer',
+                            patrolStart: cx, patrolEnd: cx + pw - 24, lastShot: 0
+                        });
+                    } else {
+                        // Priest (Teleports, vertical magic)
+                        enemies.push({
+                            x: cx + (pw/2) - 12, y: ph - 34, w: 24, h: 34,
+                            vx: 0, color: '#FFFFFF', type: 'priest',
+                            patrolStart: cx, patrolEnd: cx + pw - 24, 
+                            lastShot: 0, lastTeleport: 0, basePlatform: {x: cx, w: pw}
+                        });
+                    }
+                }
+            }
+            
+            // Chests
+            if (Math.random() > 0.7 && pw > 40) {
+                chests.push({ x: cx + pw/2 - 15, y: ph - 30, w: 30, h: 30, opened: false });
+            }
+        }
+
+        // Mechanics
+        function shoot() {
+            const now = Date.now();
+            if (player.ammo > 0 && now - player.lastShotTime > 500) {
+                player.ammo--;
+                player.lastShotTime = now;
+                projectiles.push({
+                    x: player.facingRight ? player.x + player.w : player.x - 8,
+                    y: player.y + 15,
+                    w: 8, h: 8,
+                    vx: player.facingRight ? 10 : -10
+                });
+                updateHUD();
+            }
+        }
+
+        function takeDamage(amount) {
+            if (player.invulnerable) return;
+            player.morale -= amount;
+            player.invulnerable = true;
+            player.invulnTimer = Date.now() + 1000;
+            
+            updateHUD();
+            
+            if (player.morale <= 0) {
+                player.morale = 0;
+                endGame(false);
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-level').innerText = currentLevel;
+            document.getElementById('hud-ammo').innerText = player.ammo;
+            
+            let gadgets = [];
+            if (player.hasWallClaws) gadgets.push("Wall Claws");
+            if (player.hasSpringBoots) gadgets.push("Spring Boots");
+            document.getElementById('hud-gadgets').innerText = gadgets.length > 0 ? gadgets.join(" + ") : "None";
+
+            const bar = document.getElementById('morale-bar');
+            const percent = (player.morale / player.maxMorale) * 100;
+            bar.style.width = percent + '%';
+            if (percent < 30) bar.style.background = '#dc3545'; // Red
+            else if (percent < 60) bar.style.background = '#ffc107'; // Yellow
+            else bar.style.background = '#28a745'; // Green
+        }
+
+        function checkAABB(r1, r2) {
+            return r1.x < r2.x + r2.w &&
+                   r1.x + r1.w > r2.x &&
+                   r1.y < r2.y + r2.h &&
+                   r1.y + r1.h > r2.y;
+        }
+
+        // Main Loop
+        let lastTime = 0;
+        function gameLoop(timestamp) {
+            if (!isPlaying) return;
+            
+            let dt = timestamp - lastTime;
+            lastTime = timestamp;
+
+            updatePhysics();
+            updateEntities();
+            updateCamera();
+            draw();
+
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        function updatePhysics() {
+            // Update Platforms (Moving and Crumbling)
+            for (let p of platforms) {
+                if (p.type === 'moving') {
+                    p.x += p.vx;
+                    if (p.x > p.endX || p.x < p.startX) p.vx *= -1;
+                }
+            }
+
+            // Player horizontal movement
+            if (keys.left) { player.vx = -player.speed; player.facingRight = false; }
+            else if (keys.right) { player.vx = player.speed; player.facingRight = true; }
+            else { player.vx = 0; }
+
+            // Check if climbing rope
+            player.isClimbing = false;
+            for(let p of platforms) {
+                if (p.type === 'rope' && checkAABB(player, p)) {
+                    player.isClimbing = true;
+                    // Snap loosely to rope center for easier climbing
+                    if (player.x + player.w/2 < p.x) player.x += 1;
+                    if (player.x + player.w/2 > p.x + p.w) player.x -= 1;
+                    break;
+                }
+            }
+
+            if (player.isClimbing) {
+                player.vy = 0; // Suspend gravity
+                player.isGrounded = true; 
+                player.canDoubleJump = true;
+                if (keys.up) player.vy = -player.speed * 0.7;
+                else if (keys.down) player.vy = player.speed * 0.7;
+            } else {
+                // Apply gravity
+                player.vy += player.gravity;
+            }
+
+            // Move X
+            player.x += player.vx;
+            player.isWallSliding = false;
+            
+            // Collision X
+            for (let p of platforms) {
+                if (p.type === 'spike' || p.type === 'pad' || p.type === 'rope' || (p.type === 'crumbling' && p.crumbleState > 0 && Date.now() - p.crumbleState > 800)) continue;
+                if (checkAABB(player, p)) {
+                    if (player.vx > 0) {
+                        player.x = p.x - player.w;
+                        if (player.hasWallClaws && player.vy > 0 && keys.right) {
+                            player.isWallSliding = true;
+                            player.wallSlideDir = -1; // Push left when jumping
+                            player.vy = player.gravity * 3; // Slide down slowly
+                        }
+                    } else if (player.vx < 0) {
+                        player.x = p.x + p.w;
+                        if (player.hasWallClaws && player.vy > 0 && keys.left) {
+                            player.isWallSliding = true;
+                            player.wallSlideDir = 1; // Push right when jumping
+                            player.vy = player.gravity * 3;
+                        }
+                    }
+                    player.vx = 0;
+                }
+            }
+
+            // Move Y
+            player.y += player.vy;
+            player.isGrounded = false;
+            let onMovingPlatform = null;
+
+            // Collision Y
+            for (let p of platforms) {
+                if (p.type === 'spike') {
+                    if (checkAABB(player, p)) {
+                        takeDamage(20);
+                        player.vy = -6; // Knockback up
+                        player.vx = player.facingRight ? -4 : 4;
+                    }
+                    continue;
+                }
+                if (p.type === 'rope' || (p.type === 'crumbling' && p.crumbleState > 0 && Date.now() - p.crumbleState > 800)) continue;
+
+                if (checkAABB(player, p)) {
+                    if (player.vy > 0) { // falling
+                        if (p.type === 'pad') {
+                            player.vy = player.jumpForce * 1.5; // Big bounce
+                            player.isGrounded = false;
+                            player.canDoubleJump = true;
+                            continue;
+                        }
+                        player.y = p.y - player.h;
+                        player.vy = 0;
+                        player.isGrounded = true;
+                        player.canDoubleJump = true; // Reset double jump
+                        
+                        if (p.type === 'moving') onMovingPlatform = p;
+                        if (p.type === 'crumbling' && p.crumbleState === 0) p.crumbleState = Date.now();
+                        
+                    } else if (player.vy < 0) { // jumping up hitting ceiling
+                        if (p.type !== 'pad') {
+                            player.y = p.y + p.h;
+                            player.vy = 0;
+                        }
+                    }
+                }
+            }
+
+            if (onMovingPlatform) {
+                player.x += onMovingPlatform.vx;
+            }
+
+            // Death by falling
+            if (player.y > CANVAS_H + 200) {
+                takeDamage(100);
+            }
+            
+            // Invulnerability timer
+            if (player.invulnerable && Date.now() > player.invulnTimer) {
+                player.invulnerable = false;
+            }
+        }
+
+        function updateEntities() {
+            const now = Date.now();
+            
+            // Speed scaling factors
+            const atkSpeedMult = Math.max(0.4, 1.0 - (currentLevel * 0.15)); 
+            const projSpeedMult = 1.0 + (currentLevel * 0.15);
+
+            // Projectiles (Player)
+            for (let i = projectiles.length - 1; i >= 0; i--) {
+                let p = projectiles[i];
+                p.x += p.vx;
+                
+                if (p.x < cameraX - 50 || p.x > cameraX + CANVAS_W + 50) {
+                    projectiles.splice(i, 1);
+                    continue;
+                }
+
+                // Platform Collision Check
+                let hitPlatform = false;
+                for (let plat of platforms) {
+                    if (plat.type !== 'spike' && plat.type !== 'pad' && checkAABB(p, plat)) {
+                        hitPlatform = true;
+                        break;
+                    }
+                }
+                if (hitPlatform) {
+                    projectiles.splice(i, 1);
+                    continue;
+                }
+
+                for (let j = enemies.length - 1; j >= 0; j--) {
+                    let e = enemies[j];
+                    if (checkAABB(p, e)) {
+                        if (e.type === 'boss') {
+                            e.hp--;
+                            if (e.hp <= 0) {
+                                goal = { x: e.x + 35, y: e.y, w: 40, h: 100 }; // Boss dead, spawn flag
+                                enemies.splice(j, 1);
+                            }
+                        } else {
+                            enemies.splice(j, 1);
+                        }
+                        projectiles.splice(i, 1);
+                        break; // Only hit one enemy
+                    }
+                }
+            }
+
+            // Enemies
+            for (let e of enemies) {
+                // Movement
+                e.x += e.vx;
+                if (e.x > e.patrolEnd || e.x < e.patrolStart) {
+                    e.vx *= -1; // Reverse direction
+                }
+
+                // AI Actions
+                const distToPlayer = Math.abs(player.x - e.x);
+                
+                if (e.type === 'redcoat') {
+                    if (distToPlayer < 500 && now - e.lastShot > 1800 * atkSpeedMult && Math.abs(player.y - e.y) < 60) {
+                        e.lastShot = now;
+                        const shootLeft = player.x < e.x;
+                        e.vx = shootLeft ? -Math.abs(e.vx) : Math.abs(e.vx); 
+                        enemyProjectiles.push({
+                            x: shootLeft ? e.x - 10 : e.x + e.w, y: e.y + 15,
+                            w: 6, h: 6, vx: (shootLeft ? -6 : 6) * projSpeedMult, vy: 0, type: 'bullet', dmg: 10
+                        });
+                    }
+                } else if (e.type === 'hessian') {
+                    if (distToPlayer < 350 && Math.abs(player.y - e.y) < 80) {
+                        e.isCharging = true;
+                        e.vx = (player.x < e.x) ? -5 * projSpeedMult : 5 * projSpeedMult;
+                    } else {
+                        e.isCharging = false;
+                        let baseV = 1.5 + (currentLevel * 0.3);
+                        if (Math.abs(e.vx) > baseV) e.vx = (e.vx > 0) ? baseV : -baseV;
+                    }
+                } else if (e.type === 'cannoneer') {
+                    if (distToPlayer < 700 && now - e.lastShot > 3000 * atkSpeedMult) {
+                        e.lastShot = now;
+                        const shootLeft = player.x < e.x;
+                        enemyProjectiles.push({
+                            x: shootLeft ? e.x - 16 : e.x + e.w, y: e.y + 10,
+                            w: 16, h: 16, vx: (shootLeft ? -5 : 5) * projSpeedMult, vy: 0, type: 'cannonball', dmg: 25
+                        });
+                    }
+                } else if (e.type === 'archer') {
+                    if (distToPlayer < 600 && now - e.lastShot > 2200 * atkSpeedMult) {
+                        e.lastShot = now;
+                        const shootLeft = player.x < e.x;
+                        e.vx = shootLeft ? -Math.abs(e.vx) : Math.abs(e.vx);
+                        let dx = player.x - e.x;
+                        enemyProjectiles.push({
+                            x: shootLeft ? e.x - 10 : e.x + e.w, y: e.y + 10,
+                            w: 8, h: 4, vx: (dx / 60) * projSpeedMult, vy: -7 * projSpeedMult, type: 'arrow', dmg: 15
+                        });
+                    }
+                } else if (e.type === 'priest') {
+                    if (now - e.lastTeleport > 2500 * atkSpeedMult) {
+                        e.lastTeleport = now;
+                        e.x = e.basePlatform.x + Math.random() * (e.basePlatform.w - e.w);
+                    }
+                    if (distToPlayer < 500 && now - e.lastShot > 2000 * atkSpeedMult) {
+                        e.lastShot = now;
+                        enemyProjectiles.push({
+                            x: player.x + player.w/2 - 8, y: player.y - 300,
+                            w: 16, h: 32, vx: 0, vy: 6 * projSpeedMult, type: 'magic', dmg: 20
+                        });
+                    }
+                } else if (e.type === 'boss') {
+                    // Teleport mechanics for boss
+                    if (now - e.lastTeleport > 3000) {
+                        e.lastTeleport = now;
+                        // Teleport randomly within arena
+                        e.x = e.patrolStart + Math.random() * (e.patrolEnd - e.patrolStart);
+                    }
+
+                    // 7-way Spread shot
+                    if (distToPlayer < 900 && now - e.lastShot > 1800) {
+                        e.lastShot = now;
+                        const shootLeft = player.x < e.x;
+                        e.vx = shootLeft ? -Math.abs(e.vx) : Math.abs(e.vx); 
+                        const sx = shootLeft ? e.x - 10 : e.x + e.w;
+                        const sy = e.y + 40;
+                        const speed = 9; // Brutally fast
+
+                        // 7 projectiles spread
+                        for(let angle = -3; angle <= 3; angle++) {
+                             enemyProjectiles.push({ 
+                                x: sx, y: sy, w: 8, h: 8, 
+                                vx: (shootLeft ? -speed : speed), 
+                                vy: angle * 1.5, 
+                                type: 'magic', dmg: 15 
+                            });
+                        }
+                    }
+                }
+
+                // Collision with player
+                if (checkAABB(player, e)) {
+                    takeDamage(e.type === 'hessian' ? 25 : 15);
+                }
+            }
+
+            // Enemy Projectiles
+            for (let i = enemyProjectiles.length - 1; i >= 0; i--) {
+                let ep = enemyProjectiles[i];
+                if (ep.type === 'arrow') ep.vy += 0.2; // gravity for arrows
+                
+                ep.x += ep.vx;
+                ep.y += ep.vy;
+                
+                if (checkAABB(player, ep)) {
+                    takeDamage(ep.dmg || 10);
+                    enemyProjectiles.splice(i, 1);
+                    continue;
+                }
+
+                // Platform Collision Check
+                let hitPlatform = false;
+                for (let plat of platforms) {
+                    if (plat.type !== 'spike' && plat.type !== 'pad' && checkAABB(ep, plat)) {
+                        hitPlatform = true;
+                        break;
+                    }
+                }
+                if (hitPlatform) {
+                    enemyProjectiles.splice(i, 1);
+                    continue;
+                }
+                
+                // Remove if off screen or hits ground
+                if (ep.y > CANVAS_H + 50 || ep.x < cameraX - 100 || ep.x > cameraX + CANVAS_W + 100) {
+                    enemyProjectiles.splice(i, 1);
+                }
+            }
+
+            // Chests - Gadget System
+            for (let chest of chests) {
+                if (checkAABB(player, chest)) {
+                    chest.opened = true;
+                    let drop = Math.random();
+                    if (drop < 0.4) {
+                        player.ammo += 4; // Ammo Drop
+                    } else if (drop < 0.7) {
+                        player.morale = Math.min(player.maxMorale, player.morale + 15); // Health Drop
+                    } else if (drop < 0.85 && !player.hasWallClaws) {
+                        player.hasWallClaws = true; // Wall Stick Gadget
+                        player.ammo += 2;
+                    } else if (!player.hasSpringBoots) {
+                        player.hasSpringBoots = true; // Double Jump Gadget
+                        player.ammo += 2;
+                    } else {
+                        player.ammo += 4; // Fallback
+                    }
+                    updateHUD();
+                }
+            }
+
+            // Update Sky Particles (Snow/Dust)
+            for (let p of skyParticles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (theme === 'winter') {
+                    if (p.y > CANVAS_H) { p.y = -10; p.x = Math.random() * CANVAS_W * 3; }
+                } else {
+                    if (p.x < 0) { p.x = CANVAS_W * 3; p.y = Math.random() * CANVAS_H; }
+                }
+            }
+
+            // Goal
+            if (goal && checkAABB(player, goal)) {
+                endGame(true);
+            }
+        }
+
+        function updateCamera() {
+            // Center camera on player
+            cameraX = player.x - CANVAS_W / 2 + player.w / 2;
+            if (cameraX < 0) cameraX = 0; // Don't scroll past start
+        }
+
+        function draw() {
+            // Detailed Sky Background
+            let bgGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+            if (theme === 'winter') {
+                bgGrad.addColorStop(0, '#0B1021'); // Deep twilight purple
+                bgGrad.addColorStop(0.5, '#1B264F'); 
+                bgGrad.addColorStop(1, '#274687'); // Cool blue horizon
+            } else {
+                bgGrad.addColorStop(0, '#FF4E50'); // Vibrant sunset red
+                bgGrad.addColorStop(0.5, '#F9D423'); 
+                bgGrad.addColorStop(1, '#FFC371'); // Soft pinkish horizon
+            }
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+            
+            ctx.save();
+            // Slow Parallax for Sky
+            ctx.translate(-cameraX * 0.05, 0);
+
+            // Stars
+            if (theme === 'winter') {
+                ctx.fillStyle = '#FFF';
+                for (let s of stars) {
+                    s.twinkle += 0.05;
+                    ctx.globalAlpha = 0.5 + Math.sin(s.twinkle) * 0.5;
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+                }
+                ctx.globalAlpha = 1.0;
+            }
+            
+            // Sun/Moon with Glow
+            const bodyX = CANVAS_W - 50 + (cameraX * 0.05); // Keep it relatively fixed on screen
+            const bodyY = 80;
+            let glowGrad = ctx.createRadialGradient(bodyX, bodyY, 20, bodyX, bodyY, 100);
+            if (theme === 'winter') {
+                glowGrad.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
+                glowGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = glowGrad; ctx.beginPath(); ctx.arc(bodyX, bodyY, 100, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#FFF'; ctx.beginPath(); ctx.arc(bodyX, bodyY, 35, 0, Math.PI*2); ctx.fill();
+            } else {
+                glowGrad.addColorStop(0, 'rgba(255, 200, 50, 0.8)');
+                glowGrad.addColorStop(1, 'rgba(255, 100, 0, 0)');
+                ctx.fillStyle = glowGrad; ctx.beginPath(); ctx.arc(bodyX, bodyY, 100, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#FFEB3B'; ctx.beginPath(); ctx.arc(bodyX, bodyY, 35, 0, Math.PI*2); ctx.fill();
+            }
+            ctx.restore();
+
+            // Background Parallax Mountains/Pyramids
+            ctx.save();
+            ctx.translate(-cameraX * 0.2, 0); // Medium parallax layer
+            if (theme === 'winter') {
+                for (let bg of bgElements) {
+                    let px = bg.x;
+                    ctx.fillStyle = '#11182B'; // Dark distant mountains
+                    ctx.beginPath();
+                    ctx.moveTo(px, CANVAS_H);
+                    ctx.lineTo(px + 100, CANVAS_H - bg.h1);
+                    ctx.lineTo(px + 140, CANVAS_H - 100);
+                    ctx.lineTo(px + 200, CANVAS_H - bg.h2);
+                    ctx.lineTo(px + 300, CANVAS_H);
+                    ctx.fill();
+                    
+                    // Distant pine trees
+                    ctx.fillStyle = '#0A0F1A';
+                    for(let t=0; t<5; t++) {
+                        let tx = px + t * 50 + 20;
+                        ctx.beginPath(); ctx.moveTo(tx, CANVAS_H); ctx.lineTo(tx+15, CANVAS_H-40); ctx.lineTo(tx+30, CANVAS_H); ctx.fill();
+                    }
+                }
+            } else {
+                for (let bg of bgElements) {
+                    let px = bg.x;
+                    // Shadow side
+                    ctx.fillStyle = '#B36B39';
+                    ctx.beginPath(); ctx.moveTo(px, CANVAS_H); ctx.lineTo(px + 150, CANVAS_H - 200); ctx.lineTo(px + 200, CANVAS_H); ctx.fill();
+                    // Sunlit side
+                    ctx.fillStyle = '#D68953';
+                    ctx.beginPath(); ctx.moveTo(px + 150, CANVAS_H - 200); ctx.lineTo(px + 300, CANVAS_H); ctx.lineTo(px + 200, CANVAS_H); ctx.fill();
+                }
+            }
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(-cameraX, 0);
+
+            // Particles (Snow or Dust) - Rendered in world space so they pass the player
+            for(let p of skyParticles) {
+                ctx.fillStyle = theme === 'winter' ? `rgba(255, 255, 255, ${p.o})` : `rgba(255, 220, 150, ${p.o * 0.5})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                ctx.fill();
+            }
+
+            // Draw Platforms
+            for (let p of platforms) {
+                if (p.type === 'spike') {
+                    ctx.fillStyle = '#555';
+                    for(let i = 0; i < p.w; i += 15) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x + i, p.y + p.h);
+                        ctx.lineTo(p.x + i + 7.5, p.y);
+                        ctx.lineTo(p.x + i + 15, p.y + p.h);
+                        ctx.fill();
+                    }
+                    continue;
+                }
+                
+                if (p.type === 'rope') {
+                    // Draw Climbable Ropes/Vines
+                    ctx.fillStyle = theme === 'winter' ? '#6B4226' : '#228B22'; // Brown rope / Green vine
+                    ctx.fillRect(p.x, p.y, p.w, p.h);
+                    ctx.strokeStyle = theme === 'winter' ? '#4A2F1D' : '#006400';
+                    ctx.beginPath();
+                    for(let y = p.y + 10; y < p.y + p.h; y += 15) {
+                        ctx.moveTo(p.x, y);
+                        ctx.lineTo(p.x + p.w, y + (theme==='winter'? 0 : 5));
+                    }
+                    ctx.stroke();
+                    continue;
+                }
+                
+                if (p.type === 'pad') {
+                    ctx.fillStyle = theme === 'winter' ? '#8B4513' : '#8B0000'; // Drum / Woven base
+                    ctx.fillRect(p.x, p.y + 5, p.w, p.h - 5);
+                    ctx.fillStyle = theme === 'winter' ? '#FFF8DC' : '#FFD700'; // Bright top
+                    ctx.fillRect(p.x, p.y, p.w, 5);
+                    // Detailed vertical bindings
+                    ctx.strokeStyle = '#444';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    for (let x = p.x + 5; x < p.x + p.w; x += 10) {
+                        ctx.moveTo(x, p.y + 5);
+                        ctx.lineTo(x, p.y + p.h);
+                    }
+                    ctx.stroke();
+                    continue;
+                }
+
+                if (p.type === 'crumbling' && p.crumbleState > 0) {
+                    if (Date.now() - p.crumbleState > 800) continue; // Crumbled away
+                    ctx.save();
+                    // Shake effect
+                    ctx.translate(Math.random() * 4 - 2, Math.random() * 4 - 2);
+                }
+
+                // Base Fill
+                ctx.fillStyle = theme === 'winter' ? '#5A6978' : '#D2B48C'; // Stone / Sandstone
+                ctx.fillRect(p.x, p.y, p.w, p.h);
+                
+                // Brick / Block pattern
+                ctx.strokeStyle = theme === 'winter' ? '#4A5968' : '#C2A47C';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                const brickH = 20;
+                const brickW = 40;
+                for (let y = p.y; y < p.y + p.h; y += brickH) {
+                    ctx.moveTo(p.x, y);
+                    ctx.lineTo(p.x + p.w, y); // Horizontal lines
+                    let offsetX = (Math.floor(y / brickH) % 2 === 0) ? 0 : brickW / 2;
+                    for (let x = p.x + offsetX; x < p.x + p.w; x += brickW) {
+                        ctx.moveTo(x, y);
+                        ctx.lineTo(x, Math.min(y + brickH, p.y + p.h)); // Vertical lines
+                    }
+                }
+                ctx.stroke();
+
+                if (theme === 'winter') {
+                    // Snow top with waviness
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y + 12);
+                    for (let x = p.x; x <= p.x + p.w; x += 10) {
+                        ctx.lineTo(x, p.y + 8 + Math.sin((x + p.y) * 0.2) * 5); // Deterministic wave
+                    }
+                    ctx.lineTo(p.x + p.w, p.y);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.fill();
+                    
+                    // Icicles hanging from the snow
+                    ctx.fillStyle = '#E0FFFF';
+                    for (let x = p.x + 5; x < p.x + p.w - 5; x += 18) {
+                        let icicleLength = 5 + (Math.abs(Math.sin(x * 1.3)) * 15);
+                        if (p.h > icicleLength + 10) { 
+                            ctx.beginPath();
+                            ctx.moveTo(x, p.y + 6);
+                            ctx.lineTo(x + 4, p.y + 6 + icicleLength);
+                            ctx.lineTo(x + 8, p.y + 6);
+                            ctx.fill();
+                        }
+                    }
+                } else {
+                    // Egypt Top Border
+                    ctx.fillStyle = '#DAA520';
+                    ctx.fillRect(p.x, p.y, p.w, 12);
+                    // Blue/Gold alternating decorative pattern
+                    ctx.fillStyle = '#000080';
+                    for (let x = p.x; x < p.x + p.w - 10; x += 20) {
+                        ctx.fillRect(x, p.y, 10, 12);
+                    }
+                    
+                    // Specific large cracks for an ancient sandstone feel
+                    ctx.strokeStyle = '#8B4513';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    let crackX = p.x + (Math.abs(Math.sin(p.x)) * (p.w * 0.8)); // Deterministic crack placement
+                    if (p.h > 60) {
+                        ctx.moveTo(crackX, p.y + 12);
+                        ctx.lineTo(crackX - 5, p.y + 30);
+                        ctx.lineTo(crackX + 8, p.y + 50);
+                        ctx.lineTo(crackX, Math.min(p.y + 80, p.y + p.h));
+                    }
+                    ctx.stroke();
+                }
+                
+                // Specific Overlays
+                if (p.type === 'moving') {
+                    ctx.fillStyle = 'rgba(50, 205, 50, 0.2)'; // Green tint indicating magic/mechanics
+                    ctx.fillRect(p.x, p.y, p.w, p.h);
+                    ctx.strokeStyle = '#32CD32'; // Bright green rails/border
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(p.x + 4, p.y + 4, p.w - 8, p.h - 8);
+                    
+                    // Mechanics visual
+                    ctx.fillStyle = '#555';
+                    ctx.beginPath(); ctx.arc(p.x + p.w/2, p.y + Math.min(p.h/2, 40), 10, 0, Math.PI*2); ctx.fill();
+                    ctx.fillStyle = '#32CD32';
+                    ctx.beginPath(); ctx.arc(p.x + p.w/2, p.y + Math.min(p.h/2, 40), 4, 0, Math.PI*2); ctx.fill();
+                }
+
+                if (p.type === 'crumbling') {
+                    // Massive fracture lines warning the player
+                    ctx.strokeStyle = '#222';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath(); 
+                    ctx.moveTo(p.x + p.w*0.2, p.y); 
+                    ctx.lineTo(p.x + p.w*0.6, p.y + p.h*0.4); 
+                    ctx.lineTo(p.x + p.w*0.3, p.y + p.h*0.8); 
+                    ctx.stroke();
+                }
+
+                if (p.type === 'crumbling' && p.crumbleState > 0) {
+                    ctx.restore(); // Restore context if shaking
+                }
+            }
+
+            // Draw Chests
+            for (let c of chests) {
+                if (c.opened) {
+                    ctx.fillStyle = '#654321'; // Open chest brown
+                    ctx.fillRect(c.x, c.y + 15, c.w, c.h - 15);
+                } else {
+                    ctx.fillStyle = '#8B4513'; // Closed chest
+                    ctx.fillRect(c.x, c.y, c.w, c.h);
+                    ctx.fillStyle = '#FFD700'; // Gold lock
+                    ctx.fillRect(c.x + c.w/2 - 3, c.y + 10, 6, 8);
+                }
+            }
+
+            // Draw Enemies
+            for (let e of enemies) {
+                if (e.type === 'boss') {
+                    // Pharaoh Boss
+                    ctx.fillStyle = '#D4AF37'; // Gold
+                    ctx.fillRect(e.x, e.y, e.w, e.h);
+                    // Stripes
+                    for(let k=0; k<4; k++) {
+                        ctx.fillStyle = '#000080'; // Blue
+                        ctx.fillRect(e.x - 5, e.y + k*12, e.w + 10, 6);
+                        ctx.fillStyle = '#D4AF37'; 
+                        ctx.fillRect(e.x - 5, e.y + 6 + k*12, e.w + 10, 6);
+                    }
+                    // Face
+                    ctx.fillStyle = '#8B5A2B';
+                    ctx.fillRect(e.x + 10, e.y + 30, e.w - 20, 20);
+                    // Eyes
+                    ctx.fillStyle = 'white';
+                    ctx.fillRect(e.x + (e.vx > 0 ? 35 : 15), e.y + 35, 15, 6);
+                    ctx.fillStyle = 'black';
+                    ctx.fillRect(e.x + (e.vx > 0 ? 40 : 15), e.y + 35, 5, 5);
+                    // Staff
+                    ctx.fillStyle = '#B8860B';
+                    ctx.fillRect(e.x + (e.vx > 0 ? e.w : -5), e.y - 20, 5, e.h + 40);
+                    
+                    // HP Bar
+                    ctx.fillStyle = 'black';
+                    ctx.fillRect(e.x, e.y - 20, e.w, 10);
+                    ctx.fillStyle = 'red';
+                    ctx.fillRect(e.x + 1, e.y - 19, (e.w - 2) * (e.hp / e.maxHp), 8);
+                } else {
+                    // Normal Enemies
+                    ctx.fillStyle = e.color;
+                    ctx.fillRect(e.x, e.y, e.w, e.h);
+                    
+                    if (e.type === 'redcoat') {
+                        ctx.fillStyle = '#FFF';
+                        ctx.beginPath(); ctx.moveTo(e.x, e.y+10); ctx.lineTo(e.x+e.w, e.y+e.h-5); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(e.x+e.w, e.y+10); ctx.lineTo(e.x, e.y+e.h-5); ctx.stroke();
+                        ctx.fillStyle = '#000'; ctx.fillRect(e.x - 2, e.y - 10, e.w + 4, 10);
+                    } else if (e.type === 'hessian') {
+                        ctx.fillStyle = '#FFD700'; // Gold trim
+                        ctx.fillRect(e.x, e.y+5, e.w, 4);
+                        ctx.fillStyle = '#111'; // Tall hat
+                        ctx.fillRect(e.x, e.y - 15, e.w, 15);
+                    } else if (e.type === 'cannoneer') {
+                        ctx.fillStyle = '#111'; // Cannon barrel
+                        ctx.fillRect(e.x + (e.vx > 0 ? e.w : -10), e.y + 10, 15, 10);
+                    } else if (e.type === 'spearman') {
+                        ctx.fillStyle = '#000080'; ctx.fillRect(e.x-2, e.y-5, e.w+4, 15); // Headdress
+                        ctx.fillStyle = '#888'; ctx.fillRect(e.x + (e.vx > 0 ? e.w : -2), e.y - 10, 2, e.h + 10); // Spear
+                    } else if (e.type === 'archer') {
+                        ctx.fillStyle = '#8B4513'; // Bow
+                        ctx.beginPath(); ctx.arc(e.x + (e.vx > 0 ? e.w : 0), e.y + 15, 10, -Math.PI/2, Math.PI/2, e.vx < 0); ctx.stroke();
+                    } else if (e.type === 'priest') {
+                        ctx.fillStyle = '#FFD700'; // Ankh/gold details
+                        ctx.fillRect(e.x + e.w/2 - 2, e.y + 5, 4, 15);
+                        ctx.fillRect(e.x + e.w/2 - 8, e.y + 10, 16, 4);
+                    }
+
+                    // Eyes
+                    ctx.fillStyle = 'white';
+                    const eyeX = e.vx > 0 ? e.x + 12 : e.x + 4;
+                    ctx.fillRect(eyeX, e.y + 4, 8, 4);
+                }
+            }
+
+            // Draw Projectiles
+            ctx.fillStyle = '#FFD700'; // Player bullets gold
+            for (let p of projectiles) {
+                ctx.beginPath(); ctx.arc(p.x+p.w/2, p.y+p.h/2, p.w/2, 0, Math.PI*2); ctx.fill();
+            }
+
+            for (let ep of enemyProjectiles) {
+                if (ep.type === 'cannonball') {
+                    ctx.fillStyle = '#222';
+                    ctx.beginPath(); ctx.arc(ep.x+ep.w/2, ep.y+ep.h/2, ep.w/2, 0, Math.PI*2); ctx.fill();
+                } else if (ep.type === 'arrow') {
+                    ctx.fillStyle = '#8B4513';
+                    ctx.fillRect(ep.x, ep.y, ep.w, ep.h);
+                } else if (ep.type === 'magic') {
+                    ctx.fillStyle = '#00FFFF';
+                    ctx.fillRect(ep.x, ep.y, ep.w, ep.h);
+                    ctx.fillStyle = '#FFF';
+                    ctx.fillRect(ep.x+2, ep.y+2, ep.w-4, ep.h-4);
+                } else {
+                    // standard bullet
+                    ctx.fillStyle = '#000';
+                    ctx.beginPath(); ctx.arc(ep.x+ep.w/2, ep.y+ep.h/2, ep.w/2, 0, Math.PI*2); ctx.fill();
+                }
+            }
+
+            // Draw Goal Flag
+            if (goal) {
+                ctx.fillStyle = '#888'; // Pole
+                ctx.fillRect(goal.x + 15, goal.y, 5, goal.h);
+                ctx.fillStyle = '#FFD700'; // Flag
+                ctx.beginPath();
+                ctx.moveTo(goal.x + 20, goal.y);
+                ctx.lineTo(goal.x + 50, goal.y + 15);
+                ctx.lineTo(goal.x + 20, goal.y + 30);
+                ctx.fill();
+            }
+
+            // Draw Player (George Washington)
+            if (!player.invulnerable || Math.floor(Date.now() / 150) % 2 === 0) {
+                // Tricorn Hat
+                ctx.fillStyle = '#222';
+                ctx.beginPath();
+                ctx.moveTo(player.x - 4, player.y + 6);
+                ctx.lineTo(player.x + player.w + 4, player.y + 6);
+                ctx.lineTo(player.x + player.w / 2, player.y - 4);
+                ctx.fill();
+                
+                // Hair / Head
+                ctx.fillStyle = '#FFF';
+                ctx.fillRect(player.x - 2, player.y + 6, 6, 12);
+                ctx.fillRect(player.x + player.w - 4, player.y + 6, 6, 12);
+                // Ponytail
+                if(player.facingRight) ctx.fillRect(player.x - 6, player.y + 12, 6, 4);
+                else ctx.fillRect(player.x + player.w, player.y + 12, 6, 4);
+
+                // Face
+                ctx.fillStyle = '#FFDAB9';
+                ctx.fillRect(player.x + 4, player.y + 6, player.w - 8, 8);
+                
+                // Eye
+                ctx.fillStyle = 'black';
+                ctx.fillRect(player.x + (player.facingRight ? 14 : 6), player.y + 8, 4, 3);
+
+                // Coat (Blue)
+                ctx.fillStyle = '#003366'; 
+                ctx.fillRect(player.x, player.y + 14, player.w, 14);
+                
+                // Buff lapels/pants
+                ctx.fillStyle = '#EADDCA';
+                ctx.fillRect(player.x + (player.facingRight ? 12 : 0), player.y + 14, 12, 14);
+                ctx.fillRect(player.x, player.y + 28, player.w, 8); // pants
+                
+                // Boots
+                ctx.fillStyle = '#111';
+                ctx.fillRect(player.x, player.y + 36, player.w, 4); 
+
+                // Weapon visually
+                ctx.fillStyle = '#654321'; 
+                if (player.facingRight) ctx.fillRect(player.x + 10, player.y + 20, 20, 4);
+                else ctx.fillRect(player.x - 6, player.y + 20, 20, 4);
+            }
+
+            ctx.restore();
+        }
+        
+        // Initial drawing of empty state
+        draw();
+
+    </script>
+</body>
+</html>
